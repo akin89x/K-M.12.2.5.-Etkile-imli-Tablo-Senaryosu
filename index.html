@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12. Sınıf Kimya - Hidrokarbonların Sınıflandırılması</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; user-select: none; }
+
+        .draggable-term, .draggable-mol {
+            cursor: grab;
+            transition: all 0.15s ease;
+        }
+        .draggable-term:active, .draggable-mol:active {
+            cursor: grabbing;
+            transform: scale(0.95);
+        }
+        .drop-term-zone, .drop-mol-zone {
+            transition: all 0.2s ease;
+        }
+        .drag-over {
+            background-color: #e0f2fe !important;
+            border-color: #0284c7 !important;
+            box-shadow: inset 0 0 0 2px #0284c7;
+        }
+        .placed-item {
+            cursor: pointer;
+            animation: fadeIn 0.2s ease-out;
+        }
+        .placed-item:hover {
+            outline: 2px solid #ef4444;
+            background-color: #fef2f2 !important;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Step Indicator Only -->
+    <header class="bg-teal-700 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
+            <span class="text-xs text-teal-100 hidden sm:inline">İpucu: Tablo-2'ye yerleştirdiğiniz bir öğeyi kaldırmak için üzerine tıklayabilirsiniz.</span>
+            <div class="text-sm font-medium bg-teal-800/60 px-3 py-1.5 rounded-full ml-auto">
+                Sınıflandırma ve Eşleştirme Etkinliği
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 w-full flex-grow space-y-6">
+
+        <!-- Yönerge Metni -->
+        <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+            <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                Aşağıdaki <strong>Tablo-1</strong>’in <strong>A</strong> bölmesinde hidrokarbon türleri, <strong>B</strong> bölmesinde ise bu türlere ait bileşik örnekleri verilmiştir. <strong>Tablo-2</strong> ise bu bileşikleri sınıflandırıp örneklemek için hazırlanmıştır. Tablo-1’de yer alan hidrokarbon türlerini Tablo-2’de uygun yerlere taşıyarak sınıflandırınız. Tablo-1’in B bölmesindeki örnekleri de yaptığınız sınıflandırmaya uygun olarak Tablo-2’ye sürükleyiniz. <em>(Her bir bileşik türü için iki bileşik örneği seçilmelidir.)</em>
+            </p>
+        </div>
+
+        <!-- TABLO-1: Sürüklenebilir Havuz (A ve B Bölmeleri) -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-300 overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                
+                <!-- A. Hidrokarbon Türleri -->
+                <div class="lg:col-span-4 bg-[#125b7a] text-white flex flex-col border-b lg:border-b-0 lg:border-r border-slate-300">
+                    <div class="bg-[#0e4863] py-2.5 px-4 font-bold text-sm border-b border-white/20 flex justify-between items-center">
+                        <span>Tablo-1</span>
+                        <span>A. Hidrokarbon Türleri</span>
+                        <span></span>
+                    </div>
+                    <div class="p-4 flex flex-col gap-2 justify-center flex-grow" id="terms-pool">
+                        <!-- Kavramlar (Sürüklenebilir) -->
+                        <div draggable="true" data-kind="term" data-val="Doymamış" class="draggable-term bg-white/10 hover:bg-white/20 border border-white/25 rounded-lg px-3.5 py-2 font-bold text-sm text-white shadow-sm flex items-center justify-between">
+                            <span>Doymamış</span><span class="text-xs opacity-60">⠿</span>
+                        </div>
+                        <div draggable="true" data-kind="term" data-val="Alkan" class="draggable-term bg-white/10 hover:bg-white/20 border border-white/25 rounded-lg px-3.5 py-2 font-bold text-sm text-white shadow-sm flex items-center justify-between">
+                            <span>Alkan</span><span class="text-xs opacity-60">⠿</span>
+                        </div>
+                        <div draggable="true" data-kind="term" data-val="Doymuş" class="draggable-term bg-white/10 hover:bg-white/20 border border-white/25 rounded-lg px-3.5 py-2 font-bold text-sm text-white shadow-sm flex items-center justify-between">
+                            <span>Doymuş</span><span class="text-xs opacity-60">⠿</span>
+                        </div>
+                        <div draggable="true" data-kind="term" data-val="Alken" class="draggable-term bg-white/10 hover:bg-white/20 border border-white/25 rounded-lg px-3.5 py-2 font-bold text-sm text-white shadow-sm flex items-center justify-between">
+                            <span>Alken</span><span class="text-xs opacity-60">⠿</span>
+                        </div>
+                        <div draggable="true" data-kind="term" data-val="Alifatik" class="draggable-term bg-white/10 hover:bg-white/20 border border-white/25 rounded-lg px-3.5 py-2 font-bold text-sm text-white shadow-sm flex items-center justify-between">
+                            <span>Alifatik</span><span class="text-xs opacity-60">⠿</span>
+                        </div>
+                        <div draggable="true" data-kind="term" data-val="Alkin" class="draggable-term bg-white/10 hover:bg-white/20 border border-white/25 rounded-lg px-3.5 py-2 font-bold text-sm text-white shadow-sm flex items-center justify-between">
+                            <span>Alkin</span><span class="text-xs opacity-60">⠿</span>
+                        </div>
+                        <div draggable="true" data-kind="term" data-val="Aromatik" class="draggable-term bg-white/10 hover:bg-white/20 border border-white/25 rounded-lg px-3.5 py-2 font-bold text-sm text-white shadow-sm flex items-center justify-between">
+                            <span>Aromatik</span><span class="text-xs opacity-60">⠿</span>
+                        </div>
+                        <div draggable="true" data-kind="term" data-val="Düz Zincirli ya da Dallanmış" class="draggable-term bg-white/10 hover:bg-white/20 border border-white/25 rounded-lg px-3.5 py-2 font-bold text-sm text-white shadow-sm flex items-center justify-between">
+                            <span>Düz Zincirli ya da Dallanmış</span><span class="text-xs opacity-60">⠿</span>
+                        </div>
+                        <div draggable="true" data-kind="term" data-val="Halkalı" class="draggable-term bg-white/10 hover:bg-white/20 border border-white/25 rounded-lg px-3.5 py-2 font-bold text-sm text-white shadow-sm flex items-center justify-between">
+                            <span>Halkalı</span><span class="text-xs opacity-60">⠿</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B. Bileşik Örnekleri -->
+                <div class="lg:col-span-8 bg-[#cbd5e1] flex flex-col">
+                    <div class="bg-[#125b7a] text-white py-2.5 px-4 font-bold text-sm border-b border-white/20 text-center">
+                        B. Bileşik Örnekleri
+                    </div>
+                    <div class="p-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 items-center justify-items-center flex-grow" id="molecules-pool">
+                        <!-- JS ile 12 bileşik örneği buraya yüklenecek -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TABLO-2: Sınıflandırma ve Örnekleme Tablosu -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-300 overflow-x-auto">
+            <table class="w-full border-collapse text-center min-w-[900px]">
+                <!-- Üst Başlık -->
+                <thead>
+                    <tr class="bg-[#125b7a] text-white border-b border-slate-700">
+                        <th class="p-3 w-28 border-r border-slate-600 text-sm font-bold align-top">Tablo-2</th>
+                        <th colspan="6" class="p-3 text-xl font-bold tracking-wide">Hidrokarbonlar</th>
+                    </tr>
+                </thead>
+                <tbody class="text-sm font-semibold">
+                    <!-- Seviye 1: Aromatik | Alifatik -->
+                    <tr>
+                        <!-- Sol Sütun Boşluğu (Sınıflandırma Satırları Boyunca) -->
+                        <td rowspan="4" class="bg-[#125b7a] text-white border-r border-b border-slate-700 p-2"></td>
+                        
+                        <!-- Aromatik Kutusu -->
+                        <td class="border border-slate-700 bg-[#cbd5e1] p-2 w-1/6">
+                            <div data-expected="Aromatik" class="drop-term-zone min-h-[42px] rounded border-2 border-dashed border-slate-400 bg-white/70 flex items-center justify-center p-1">
+                                <span class="text-xs text-slate-400 pointer-events-none">Tür Sürükleyin</span>
+                            </div>
+                        </td>
+                        <!-- Alifatik Kutusu (colspan=5) -->
+                        <td colspan="5" class="border border-slate-700 bg-[#cbd5e1] p-2">
+                            <div data-expected="Alifatik" class="drop-term-zone min-h-[42px] rounded border-2 border-dashed border-slate-400 bg-white/70 flex items-center justify-center p-1">
+                                <span class="text-xs text-slate-400 pointer-events-none">Tür Sürükleyin</span>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Seviye 2: (Aromatik Boşluk) | Doymamış | Doymuş -->
+                    <tr>
+                        <!-- Aromatik altında 3 satırlık birleşik boş hücre -->
+                        <td rowspan="3" class="border border-slate-700 bg-[#e2e8f0] p-2"></td>
+                        
+                        <!-- Doymamış Kutusu (colspan=3) -->
+                        <td colspan="3" class="border border-slate-700 bg-[#e2e8f0] p-2">
+                            <div data-expected="Doymamış" class="drop-term-zone min-h-[42px] rounded border-2 border-dashed border-slate-400 bg-white/70 flex items-center justify-center p-1">
+                                <span class="text-xs text-slate-400 pointer-events-none">Tür Sürükleyin</span>
+                            </div>
+                        </td>
+                        <!-- Doymuş Kutusu (colspan=2) -->
+                        <td colspan="2" class="border border-slate-700 bg-[#e2e8f0] p-2">
+                            <div data-expected="Doymuş" class="drop-term-zone min-h-[42px] rounded border-2 border-dashed border-slate-400 bg-white/70 flex items-center justify-center p-1">
+                                <span class="text-xs text-slate-400 pointer-events-none">Tür Sürükleyin</span>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Seviye 3: Alkin | Alken | Alkan -->
+                    <tr>
+                        <!-- Alkin Kutusu (colspan=1) -->
+                        <td class="border border-slate-700 bg-[#cbd5e1] p-2 w-1/6">
+                            <div data-expected="Alkin" class="drop-term-zone min-h-[42px] rounded border-2 border-dashed border-slate-400 bg-white/70 flex items-center justify-center p-1">
+                                <span class="text-xs text-slate-400 pointer-events-none">Tür Sürükleyin</span>
+                            </div>
+                        </td>
+                        <!-- Alken Kutusu (colspan=2) -->
+                        <td colspan="2" class="border border-slate-700 bg-[#cbd5e1] p-2 w-2/6">
+                            <div data-expected="Alken" class="drop-term-zone min-h-[42px] rounded border-2 border-dashed border-slate-400 bg-white/70 flex items-center justify-center p-1">
+                                <span class="text-xs text-slate-400 pointer-events-none">Tür Sürükleyin</span>
+                            </div>
+                        </td>
+                        <!-- Alkan Kutusu (colspan=2) -->
+                        <td colspan="2" class="border border-slate-700 bg-[#cbd5e1] p-2 w-2/6">
+                            <div data-expected="Alkan" class="drop-term-zone min-h-[42px] rounded border-2 border-dashed border-slate-400 bg-white/70 flex items-center justify-center p-1">
+                                <span class="text-xs text-slate-400 pointer-events-none">Tür Sürükleyin</span>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Seviye 4: Alt Türler (Düz Zincirli / Halkalı) -->
+                    <tr>
+                        <!-- Alkin Altı: Düz Zincirli ya da Dallanmış -->
+                        <td class="border border-slate-700 bg-[#e2e8f0] p-2">
+                            <div data-expected="Düz Zincirli ya da Dallanmış" class="drop-term-zone min-h-[54px] rounded border-2 border-dashed border-slate-400 bg-white/70 flex items-center justify-center p-1">
+                                <span class="text-xs text-slate-400 pointer-events-none">Tür Sürükleyin</span>
+                            </div>
+                        </td>
+                        <!-- Alken Altı Sol: Halkalı -->
+                        <td class="border border-slate-700 bg-[#e2e8f0] p-2 w-1/6">
+                            <div data-expected="Halkalı" class="drop-term-zone min-h-[54px] rounded border-2 border-dashed border-slate-400 bg-white/70 flex items-center justify-center p-1">
+                                <span class="text-xs text-slate-400 pointer-events-none">Tür Sürükleyin</span>
+                            </div>
+                        </td>
+                        <!-- Alken Altı Sağ: Düz Zincirli ya da Dallanmış -->
+                        <td class="border border-slate-700 bg-[#e2e8f0] p-2 w-1/6">
+                            <div data-expected="Düz Zincirli ya da Dallanmış" class="drop-term-zone min-h-[54px] rounded border-2 border-dashed border-slate-400 bg-white/70 flex items-center justify-center p-1">
+                                <span class="text-xs text-slate-400 pointer-events-none">Tür Sürükleyin</span>
+                            </div>
+                        </td>
+                        <!-- Alkan Altı Sol: Halkalı -->
+                        <td class="border border-slate-700 bg-[#e2e8f0] p-2 w-1/6">
+                            <div data-expected="Halkalı" class="drop-term-zone min-h-[54px] rounded border-2 border-dashed border-slate-400 bg-white/70 flex items-center justify-center p-1">
+                                <span class="text-xs text-slate-400 pointer-events-none">Tür Sürükleyin</span>
+                            </div>
+                        </td>
+                        <!-- Alkan Altı Sağ: Düz Zincirli ya da Dallanmış -->
+                        <td class="border border-slate-700 bg-[#e2e8f0] p-2 w-1/6">
+                            <div data-expected="Düz Zincirli ya da Dallanmış" class="drop-term-zone min-h-[54px] rounded border-2 border-dashed border-slate-400 bg-white/70 flex items-center justify-center p-1">
+                                <span class="text-xs text-slate-400 pointer-events-none">Tür Sürükleyin</span>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Seviye 5: ÖRNEKLER SATIRI (Her sütun 2 örnek alır) -->
+                    <tr>
+                        <td class="bg-[#125b7a] text-white border-r border-slate-700 p-3 font-bold text-lg align-bottom">
+                            Örnek<br>ler
+                        </td>
+                        <!-- 1. Sütun: Aromatik Örnekleri -->
+                        <td class="border border-slate-700 bg-[#cbd5e1] p-2 align-top">
+                            <div data-category="aromatik" class="drop-mol-zone min-h-[210px] rounded-lg border-2 border-dashed border-slate-400 bg-white/50 p-2 flex flex-col gap-3 items-center justify-center">
+                                <span class="placeholder-text text-xs text-slate-500 pointer-events-none">2 Örnek Sürükleyin</span>
+                            </div>
+                        </td>
+                        <!-- 2. Sütun: Alkin (Düz/Dallanmış) Örnekleri -->
+                        <td class="border border-slate-700 bg-[#cbd5e1] p-2 align-top">
+                            <div data-category="alkin_duz" class="drop-mol-zone min-h-[210px] rounded-lg border-2 border-dashed border-slate-400 bg-white/50 p-2 flex flex-col gap-3 items-center justify-center">
+                                <span class="placeholder-text text-xs text-slate-500 pointer-events-none">2 Örnek Sürükleyin</span>
+                            </div>
+                        </td>
+                        <!-- 3. Sütun: Alken (Halkalı) Örnekleri -->
+                        <td class="border border-slate-700 bg-[#cbd5e1] p-2 align-top">
+                            <div data-category="alken_halkali" class="drop-mol-zone min-h-[210px] rounded-lg border-2 border-dashed border-slate-400 bg-white/50 p-2 flex flex-col gap-3 items-center justify-center">
+                                <span class="placeholder-text text-xs text-slate-500 pointer-events-none">2 Örnek Sürükleyin</span>
+                            </div>
+                        </td>
+                        <!-- 4. Sütun: Alken (Düz/Dallanmış) Örnekleri -->
+                        <td class="border border-slate-700 bg-[#cbd5e1] p-2 align-top">
+                            <div data-category="alken_duz" class="drop-mol-zone min-h-[210px] rounded-lg border-2 border-dashed border-slate-400 bg-white/50 p-2 flex flex-col gap-3 items-center justify-center">
+                                <span class="placeholder-text text-xs text-slate-500 pointer-events-none">2 Örnek Sürükleyin</span>
+                            </div>
+                        </td>
+                        <!-- 5. Sütun: Alkan (Halkalı) Örnekleri -->
+                        <td class="border border-slate-700 bg-[#cbd5e1] p-2 align-top">
+                            <div data-category="alkan_halkali" class="drop-mol-zone min-h-[210px] rounded-lg border-2 border-dashed border-slate-400 bg-white/50 p-2 flex flex-col gap-3 items-center justify-center">
+                                <span class="placeholder-text text-xs text-slate-500 pointer-events-none">2 Örnek Sürükleyin</span>
+                            </div>
+                        </td>
+                        <!-- 6. Sütun: Alkan (Düz/Dallanmış) Örnekleri -->
+                        <td class="border border-slate-700 bg-[#cbd5e1] p-2 align-top">
+                            <div data-category="alkan_duz" class="drop-mol-zone min-h-[210px] rounded-lg border-2 border-dashed border-slate-400 bg-white/50 p-2 flex flex-col gap-3 items-center justify-center">
+                                <span class="placeholder-text text-xs text-slate-500 pointer-events-none">2 Örnek Sürükleyin</span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Kontrol ve Sıfırlama Butonları -->
+        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+                <button onclick="checkTablo2()" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold px-6 py-2.5 rounded-lg shadow transition">
+                    Cevapları Kontrol Et
+                </button>
+                <button onclick="showCorrectAnswers()" class="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-5 py-2.5 rounded-lg shadow transition">
+                    Doğru Cevapları Göster
+                </button>
+                <button onclick="resetActivity()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold px-5 py-2.5 rounded-lg transition">
+                    Sıfırla
+                </button>
+            </div>
+            <div id="result-message" class="text-sm font-bold"></div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 mt-6">
+        EBA Uyumlu İnteraktif E-İçerik Modülü • 12. Sınıf Kimya
+    </footer>
+
+    <script>
+        // Tablo-1 B Bölmesindeki 12 Bileşik Örneği (Görseldeki Sıra ve Tasarımla Birebir SVG)
+        const MOLECULES = [
+            {
+                id: 'mol-1',
+                category: 'alkan_halkali',
+                svg: `<svg viewBox="0 0 130 75" class="w-28 h-16"><polygon points="35,20 60,10 85,20 85,50 60,60 35,50" fill="none" stroke="#7f1d1d" stroke-width="3"/><line x1="85" y1="20" x2="112" y2="8" stroke="#7f1d1d" stroke-width="3"/></svg>`
+            },
+            {
+                id: 'mol-2',
+                category: 'alken_duz',
+                svg: `<svg viewBox="0 0 140 75" class="w-28 h-16 bg-[#f0f9ff] rounded"><line x1="15" y1="60" x2="45" y2="35" stroke="#1e293b" stroke-width="2.2"/><line x1="45" y1="35" x2="90" y2="35" stroke="#1e293b" stroke-width="2.2"/><line x1="47" y1="30" x2="88" y2="30" stroke="#1e293b" stroke-width="2.2"/><line x1="90" y1="35" x2="120" y2="10" stroke="#1e293b" stroke-width="2.2"/></svg>`
+            },
+            {
+                id: 'mol-3',
+                category: 'alkan_halkali',
+                svg: `<svg viewBox="0 0 140 85" class="w-28 h-16 bg-[#bae6fd] rounded"><polygon points="30,30 50,20 70,30 70,55 50,65 30,55" fill="none" stroke="#475569" stroke-width="1.8"/><line x1="50" y1="20" x2="50" y2="10" stroke="#475569" stroke-width="1.8"/><text x="42" y="9" font-size="9" font-weight="bold" fill="#1e293b">CH₃</text><line x1="70" y1="55" x2="85" y2="65" stroke="#475569" stroke-width="1.8"/><text x="87" y="70" font-size="8.5" font-weight="bold" fill="#1e293b">CH₂CH₃</text></svg>`
+            },
+            {
+                id: 'mol-4',
+                category: 'alkan_duz',
+                svg: `<svg viewBox="0 0 120 65" class="w-28 h-16"><text x="60" y="40" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">C<tspan dy="5" font-size="13">7</tspan><tspan dy="-5">H</tspan><tspan dy="5" font-size="13">16</tspan></text></svg>`
+            },
+            {
+                id: 'mol-5',
+                category: 'aromatik',
+                svg: `<svg viewBox="0 0 140 85" class="w-28 h-16"><polygon points="25,22 50,10 75,22 75,50 50,62 25,50" fill="none" stroke="#475569" stroke-width="2"/><circle cx="50" cy="36" r="10" fill="none" stroke="#475569" stroke-width="2"/><line x1="75" y1="50" x2="95" y2="50" stroke="#475569" stroke-width="2"/><text x="97" y="53" font-size="11" font-weight="bold" fill="#475569">CH₃</text><line x1="50" y1="62" x2="50" y2="73" stroke="#475569" stroke-width="2"/><text x="40" y="83" font-size="11" font-weight="bold" fill="#475569">CH₃</text></svg>`
+            },
+            {
+                id: 'mol-6',
+                category: 'alken_duz',
+                svg: `<svg viewBox="0 0 190 75" class="w-36 h-16 bg-[#f8fafc] rounded"><text x="48" y="18" font-size="12" font-weight="bold" fill="#4338ca">CH₃</text><line x1="60" y1="22" x2="60" y2="38" stroke="#1e293b" stroke-width="2"/><text x="5" y="53" font-size="12" font-weight="bold" fill="#1e293b">H₂C</text><line x1="33" y1="46" x2="50" y2="46" stroke="#db2777" stroke-width="2.2"/><line x1="33" y1="51" x2="50" y2="51" stroke="#db2777" stroke-width="2.2"/><text x="54" y="53" font-size="12" font-weight="bold" fill="#1e293b">C</text><line x1="67" y1="48" x2="85" y2="48" stroke="#1e293b" stroke-width="2"/><text x="88" y="53" font-size="12" font-weight="bold" fill="#1e293b">CH</text><line x1="110" y1="46" x2="127" y2="46" stroke="#db2777" stroke-width="2.2"/><line x1="110" y1="51" x2="127" y2="51" stroke="#db2777" stroke-width="2.2"/><text x="131" y="53" font-size="12" font-weight="bold" fill="#1e293b">CH₂</text></svg>`
+            },
+            {
+                id: 'mol-7',
+                category: 'alkin_duz',
+                svg: `<svg viewBox="0 0 185 75" class="w-36 h-16"><text x="4" y="34" font-size="11" font-weight="bold" fill="#1e293b">H₃C</text><line x1="28" y1="30" x2="42" y2="30" stroke="#1e293b" stroke-width="2"/><text x="44" y="34" font-size="11" font-weight="bold" fill="#1e293b">C</text><line x1="55" y1="26" x2="75" y2="26" stroke="#1e293b" stroke-width="2"/><line x1="55" y1="30" x2="75" y2="30" stroke="#1e293b" stroke-width="2"/><line x1="55" y1="34" x2="75" y2="34" stroke="#1e293b" stroke-width="2"/><text x="77" y="34" font-size="11" font-weight="bold" fill="#1e293b">C</text><line x1="88" y1="30" x2="102" y2="30" stroke="#1e293b" stroke-width="2"/><text x="104" y="34" font-size="11" font-weight="bold" fill="#1e293b">CH</text><line x1="123" y1="30" x2="137" y2="30" stroke="#1e293b" stroke-width="2"/><text x="139" y="34" font-size="11" font-weight="bold" fill="#1e293b">CH₃</text><line x1="112" y1="38" x2="112" y2="52" stroke="#1e293b" stroke-width="2"/><text x="103" y="64" font-size="11" font-weight="bold" fill="#1e293b">CH₃</text></svg>`
+            },
+            {
+                id: 'mol-8',
+                category: 'aromatik',
+                svg: `<svg viewBox="0 0 100 75" class="w-24 h-16"><polygon points="50,8 80,23 80,53 50,68 20,53 20,23" fill="none" stroke="#1e293b" stroke-width="2.5"/><line x1="26" y1="26" x2="26" y2="50" stroke="#1e293b" stroke-width="2.2"/><line x1="50" y1="15" x2="74" y2="27" stroke="#1e293b" stroke-width="2.2"/><line x1="74" y1="49" x2="50" y2="61" stroke="#1e293b" stroke-width="2.2"/></svg>`
+            },
+            {
+                id: 'mol-9',
+                category: 'alken_halkali',
+                svg: `<svg viewBox="0 0 100 75" class="w-24 h-16"><polygon points="50,10 85,62 15,62" fill="none" stroke="#0284c7" stroke-width="2.2"/><line x1="49" y1="21" x2="24" y2="58" stroke="#db2777" stroke-width="2.2"/></svg>`
+            },
+            {
+                id: 'mol-10',
+                category: 'alken_halkali',
+                svg: `<svg viewBox="0 0 120 75" class="w-28 h-16"><rect x="25" y="25" width="42" height="42" fill="none" stroke="#7f1d1d" stroke-width="2.5"/><line x1="30" y1="61" x2="62" y2="61" stroke="#7f1d1d" stroke-width="2.5"/><polyline points="67,25 82,10 97,22" fill="none" stroke="#7f1d1d" stroke-width="2.5"/></svg>`
+            },
+            {
+                id: 'mol-11',
+                category: 'alkan_duz',
+                svg: `<svg viewBox="0 0 150 75" class="w-32 h-16"><polyline points="20,45 45,60 75,45 105,60 130,45 130,22 108,10" fill="none" stroke="#334155" stroke-width="2"/><polyline points="75,45 75,22 52,10" fill="none" stroke="#334155" stroke-width="2"/></svg>`
+            },
+            {
+                id: 'mol-12',
+                category: 'alkin_duz',
+                svg: `<svg viewBox="0 0 170 75" class="w-36 h-16"><line x1="10" y1="50" x2="45" y2="30" stroke="#1e293b" stroke-width="2.2"/><line x1="45" y1="30" x2="80" y2="50" stroke="#1e293b" stroke-width="2.2"/><line x1="80" y1="50" x2="120" y2="25" stroke="#1e293b" stroke-width="2.2"/><line x1="83" y1="55" x2="117" y2="34" stroke="#1e293b" stroke-width="2.2"/><line x1="77" y1="45" x2="111" y2="24" stroke="#1e293b" stroke-width="2.2"/><line x1="120" y1="25" x2="155" y2="45" stroke="#1e293b" stroke-width="2.2"/></svg>`
+            }
+        ];
+
+        let draggedData = null;
+
+        function initActivity() {
+            const molPool = document.getElementById('molecules-pool');
+            molPool.innerHTML = '';
+
+            MOLECULES.forEach(mol => {
+                molPool.appendChild(createMoleculeCard(mol));
+            });
+
+            setupTermDraggables();
+            setupDropZones();
+        }
+
+        function createMoleculeCard(mol) {
+            const card = document.createElement('div');
+            card.id = mol.id;
+            card.draggable = true;
+            card.dataset.kind = 'mol';
+            card.dataset.molId = mol.id;
+            card.dataset.category = mol.category;
+            card.className = 'draggable-mol bg-white border border-slate-300 rounded-lg p-1.5 shadow-sm flex items-center justify-center hover:shadow-md';
+            card.innerHTML = mol.svg;
+
+            card.addEventListener('dragstart', (e) => {
+                draggedData = { kind: 'mol', id: mol.id, category: mol.category };
+                e.dataTransfer.setData('text/plain', mol.id);
+                setTimeout(() => card.classList.add('opacity-40'), 0);
+            });
+
+            card.addEventListener('dragend', () => {
+                card.classList.remove('opacity-40');
+            });
+
+            return card;
+        }
+
+        function setupTermDraggables() {
+            document.querySelectorAll('.draggable-term').forEach(termEl => {
+                termEl.addEventListener('dragstart', (e) => {
+                    const val = termEl.dataset.val;
+                    draggedData = { kind: 'term', val: val };
+                    e.dataTransfer.setData('text/plain', val);
+                    setTimeout(() => termEl.classList.add('opacity-50'), 0);
+                });
+
+                termEl.addEventListener('dragend', () => {
+                    termEl.classList.remove('opacity-50');
+                });
+            });
+        }
+
+        function setupDropZones() {
+            // Hidrokarbon Türü Bırakma Alanları
+            document.querySelectorAll('.drop-term-zone').forEach(zone => {
+                zone.addEventListener('dragover', (e) => {
+                    if (draggedData && draggedData.kind === 'term') {
+                        e.preventDefault();
+                        zone.classList.add('drag-over');
+                    }
+                });
+
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('drag-over');
+                });
+
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('drag-over');
+                    if (!draggedData || draggedData.kind !== 'term') return;
+
+                    placeTermInZone(zone, draggedData.val);
+                    clearValidationStyles();
+                });
+            });
+
+            // Bileşik Örneği Bırakma Alanları
+            document.querySelectorAll('.drop-mol-zone').forEach(zone => {
+                zone.addEventListener('dragover', (e) => {
+                    if (draggedData && draggedData.kind === 'mol') {
+                        const placedCount = zone.querySelectorAll('.placed-mol').length;
+                        if (placedCount < 2) {
+                            e.preventDefault();
+                            zone.classList.add('drag-over');
+                        }
+                    }
+                });
+
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('drag-over');
+                });
+
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('drag-over');
+                    if (!draggedData || draggedData.kind !== 'mol') return;
+
+                    const placedCount = zone.querySelectorAll('.placed-mol').length;
+                    if (placedCount >= 2) return;
+
+                    placeMolInZone(zone, draggedData.id);
+                    clearValidationStyles();
+                });
+            });
+        }
+
+        function placeTermInZone(zone, termVal) {
+            zone.innerHTML = '';
+            zone.dataset.userVal = termVal;
+
+            const badge = document.createElement('div');
+            badge.className = 'placed-item w-full h-full py-1.5 px-2 rounded bg-white text-slate-900 font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center text-center leading-tight';
+            badge.innerText = termVal;
+            badge.title = 'Kaldırmak için tıklayın';
+
+            badge.addEventListener('click', () => {
+                delete zone.dataset.userVal;
+                zone.innerHTML = '<span class="text-xs text-slate-400 pointer-events-none">Tür Sürükleyin</span>';
+                clearValidationStyles();
+            });
+
+            zone.appendChild(badge);
+        }
+
+        function placeMolInZone(zone, molId) {
+            const molObj = MOLECULES.find(m => m.id === molId);
+            if (!molObj) return;
+
+            // Havuzdaki kartı gizle
+            const poolCard = document.getElementById(molId);
+            if (poolCard) poolCard.classList.add('hidden');
+
+            // Placeholder yazısını gizle
+            const placeholder = zone.querySelector('.placeholder-text');
+            if (placeholder) placeholder.classList.add('hidden');
+
+            const item = document.createElement('div');
+            item.className = 'placed-item placed-mol bg-white border border-slate-300 rounded-lg p-1.5 shadow-sm flex items-center justify-center w-full';
+            item.dataset.molId = molObj.id;
+            item.dataset.category = molObj.category;
+            item.title = 'Geri göndermek için tıklayın';
+            item.innerHTML = molObj.svg;
+
+            item.addEventListener('click', () => {
+                zone.removeChild(item);
+                if (poolCard) poolCard.classList.remove('hidden');
+                if (zone.querySelectorAll('.placed-mol').length === 0 && placeholder) {
+                    placeholder.classList.remove('hidden');
+                }
+                clearValidationStyles();
+            });
+
+            zone.appendChild(item);
+        }
+
+        function clearValidationStyles() {
+            document.getElementById('result-message').innerHTML = '';
+            document.querySelectorAll('.drop-term-zone, .drop-mol-zone').forEach(zone => {
+                zone.classList.remove('bg-[#7ce38b]', 'border-emerald-600', 'bg-red-100', 'border-red-500');
+                zone.parentElement.classList.remove('bg-[#7ce38b]');
+            });
+            document.querySelectorAll('.placed-mol').forEach(el => {
+                el.classList.remove('ring-2', 'ring-emerald-600', 'ring-red-500', 'bg-red-50');
+            });
+        }
+
+        // Kontrol Et Fonksiyonu
+        function checkTablo2() {
+            let totalChecks = 0;
+            let correctChecks = 0;
+
+            // 1. Hidrokarbon Türlerini Kontrol Et (12 Kutu)
+            document.querySelectorAll('.drop-term-zone').forEach(zone => {
+                totalChecks++;
+                const expected = zone.dataset.expected;
+                const userVal = zone.dataset.userVal;
+
+                zone.classList.remove('bg-[#7ce38b]', 'border-emerald-600', 'bg-red-100', 'border-red-500');
+                zone.parentElement.classList.remove('bg-[#7ce38b]');
+
+                if (userVal === expected) {
+                    correctChecks++;
+                    zone.classList.add('bg-[#7ce38b]', 'border-emerald-600');
+                    zone.parentElement.classList.add('bg-[#7ce38b]');
+                } else {
+                    zone.classList.add('bg-red-100', 'border-red-500');
+                }
+            });
+
+            // 2. Bileşik Örneklerini Kontrol Et (6 Sütun x 2 Örnek = 12 Örnek)
+            document.querySelectorAll('.drop-mol-zone').forEach(zone => {
+                const expectedCat = zone.dataset.category;
+                const placedMols = zone.querySelectorAll('.placed-mol');
+                let zoneAllCorrect = (placedMols.length === 2);
+
+                placedMols.forEach(molEl => {
+                    totalChecks++;
+                    molEl.classList.remove('ring-2', 'ring-emerald-600', 'ring-red-500', 'bg-red-50');
+                    if (molEl.dataset.category === expectedCat) {
+                        correctChecks++;
+                        molEl.classList.add('ring-2', 'ring-emerald-600');
+                    } else {
+                        zoneAllCorrect = false;
+                        molEl.classList.add('ring-2', 'ring-red-500', 'bg-red-50');
+                    }
+                });
+
+                // Eksik bırakılan örnekler için toplam sayıyı 24'e tamamla
+                const missing = 2 - placedMols.length;
+                totalChecks += missing;
+
+                zone.classList.remove('bg-[#7ce38b]', 'border-emerald-600', 'bg-red-100', 'border-red-500');
+                zone.parentElement.classList.remove('bg-[#7ce38b]');
+
+                if (zoneAllCorrect) {
+                    zone.classList.add('bg-[#7ce38b]', 'border-emerald-600');
+                    zone.parentElement.classList.add('bg-[#7ce38b]');
+                } else {
+                    zone.classList.add('bg-red-100', 'border-red-500');
+                }
+            });
+
+            const msgEl = document.getElementById('result-message');
+            if (correctChecks === 24) {
+                msgEl.innerHTML = `<span class="text-emerald-700 bg-emerald-50 border border-emerald-300 px-4 py-2 rounded-lg">🎉 Tebrikler! Tüm sınıflandırma ve örnek eşleştirmeleri (24 / 24) doğru!</span>`;
+            } else {
+                msgEl.innerHTML = `<span class="text-rose-700 bg-rose-50 border border-rose-300 px-4 py-2 rounded-lg">⚠️ Doğru Sayısı: ${correctChecks} / 24. Kırmızı işaretli alanları kontrol ediniz.</span>`;
+            }
+        }
+
+        // Doğru Cevapları Otomatik Yerleştir (Yeşil Görseldeki Gibi)
+        function showCorrectAnswers() {
+            resetActivity();
+
+            document.querySelectorAll('.drop-term-zone').forEach(zone => {
+                placeTermInZone(zone, zone.dataset.expected);
+            });
+
+            document.querySelectorAll('.drop-mol-zone').forEach(zone => {
+                const cat = zone.dataset.category;
+                const matchingMols = MOLECULES.filter(m => m.category === cat);
+                matchingMols.forEach(m => placeMolInZone(zone, m.id));
+            });
+
+            checkTablo2();
+        }
+
+        // Sıfırla Fonksiyonu
+        function resetActivity() {
+            document.querySelectorAll('.drop-term-zone').forEach(zone => {
+                delete zone.dataset.userVal;
+                zone.innerHTML = '<span class="text-xs text-slate-400 pointer-events-none">Tür Sürükleyin</span>';
+            });
+
+            document.querySelectorAll('.drop-mol-zone').forEach(zone => {
+                zone.innerHTML = '<span class="placeholder-text text-xs text-slate-500 pointer-events-none">2 Örnek Sürükleyin</span>';
+            });
+
+            document.querySelectorAll('#molecules-pool > div').forEach(card => {
+                card.classList.remove('hidden');
+            });
+
+            clearValidationStyles();
+        }
+
+        window.addEventListener('DOMContentLoaded', initActivity);
+    </script>
+</body>
+</html>
